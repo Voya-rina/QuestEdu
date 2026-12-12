@@ -144,7 +144,7 @@ Key 那一格是密码框，每次打开都是空的——**留空即沿用已�
 |---|---|---|
 | 离线保底 | `mock` | 不联网，跑内置题库脚本（界面上可选，不用改文件） |
 | 云端（DeepSeek/Kimi/OpenAI） | `cloud` | 只走云端 |
-| 本地 LM Studio / llama-server / Ollama | `local` | 只走本地，不需要真 Key，默认 `http://127.0.0.1:1234/v1` + `qwen3.8` |
+| 本地 LM Studio / llama-server / Ollama | `local` | 只走本地，不需要真 Key，默认 `http://127.0.0.1:1234/v1` + `minicpm5-2b`（汇报用；现可升级 `MiniCPM5-15BA2.5B`）；看图另配 `minicpm-ocr` |
 | 云端优先、本地兜底 | `hybrid` | 云端失败自动回落本地，两条错误都带出来 |
 
 ### 设备权限（一对多演示）
@@ -177,7 +177,7 @@ Key 那一格是密码框，每次打开都是空的——**留空即沿用已�
 
 ### 拍照需要多模态模型
 
-本地文本模型（`qwen3.8` 之类）不能看图。留空"本地看图模型"时，拍照按钮是灰的，
+本地文本模型（`minicpm5-2b` 之类）不能看图。留空"本地看图模型"时，拍照按钮是灰的，
 点击会直接告诉你缺什么，**不会**先把图片发给模型再等两分钟换来一个 400。
 云端不填则拿主模型试一次，失败会翻译成人话（"当前模型不支持看图"）。
 
@@ -205,7 +205,7 @@ QuestEdu/
 │   │   ├── judge.py           三层判定（符号→表述→语义）
 │   │   ├── mathcheck.py       确定性计算层（SymPy 受限沙箱）
 │   │   ├── llm.py             统一 LLM 适配层（四种模式 + 本地兜底）
-│   │   ├── ocr.py             拍照 → LaTeX（换 OXR 只改这一层）
+│   │   ├── ocr.py             拍照 → LaTeX（MiniCPM-OCR / OXR 换引擎只改这一层）
 │   │   ├── store.py           会话存储（SQLite 五表 / 内存，含 30 分钟超时清扫）
 │   │   ├── access.py          访问码中间件 + 控制端/用户端角色判定
 │   │   └── console_data.py    设备心跳/权限、控制台统计聚合
@@ -213,7 +213,7 @@ QuestEdu/
 │   ├── models.py            五张表：sessions/messages/steps/self_assessments/mastery
 │   ├── db.py                连接（换 PostgreSQL 只改 DB_URL）
 │   └── web/                 移动端单页 + 本地 vendor（KaTeX / Chart.js）+ PWA
-├── tests/                   281 项测试，无 pytest 也能跑
+├── tests/                   311 项测试，无 pytest 也能跑
 ├── START.cmd                一键启动（Windows 双击）
 ├── start.sh                 一键启动（macOS / Linux）
 ├── scripts/run.py           启动器（端口回退 + 浏览器 + 二维码）

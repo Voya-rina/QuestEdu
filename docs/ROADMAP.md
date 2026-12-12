@@ -44,7 +44,7 @@
 
 ## ✅ 第 4 步 · 拍照 OCR 输入（已完成）
 
-- `POST /api/ocr`：上传图片 → 多模态模型转 LaTeX，`app/core/ocr.py` 独立一层，换 OXR 只改这里
+- `POST /api/ocr`：上传图片 → 多模态模型转 LaTeX，`app/core/ocr.py` 独立一层，换识别引擎（MiniCPM-OCR / OXR）只改这里
 - 前端「拍张照」按钮（`<input capture="environment">`，手机上直接调相机）
 - **识别不出来就说识别不出来**：`not_found` / `no_model` / `api_error` 都降级为手动输入，
   绝不把模型瞎猜的式子当成学生的题目送进追问流程
@@ -69,7 +69,7 @@
 
 ## ✅ 第 7 步 · 本地模型适配（已完成）
 
-- 默认端点 `http://127.0.0.1:1234/v1` + `qwen3.8`，漏 `/v1` 自动补
+- 默认端点 `http://127.0.0.1:1234/v1`（LM Studio）+ `minicpm5-2b`（汇报用；现可升级 `MiniCPM5-15BA2.5B`），漏 `/v1` 自动补；看图模型另配 `minicpm-ocr`
 - 超时按链路分开（云端 120s / 本地 900s，connect 8s），超时不重试
 - 思考型模型 `content` 为空时读 `reasoning_content`
 - JSON 里未转义的 LaTeX 反斜杠统一修复；`\f` 这类"合法但会静默损坏"的也处理
@@ -87,4 +87,4 @@
 - 云端判定拿不准时反问澄清，而不是直接判错（语义兜底层）
 - SymPy 求值加超时中断（现在只有命名空间隔离 + 黑名单）
 - 跨会话知识点画像（mastery 目前按会话聚合，尚未按学生长期聚合）
-- 本地模式接 OXR-1.0 做端侧 OCR（现在只有多模态 LLM 一条路）
+- 本地模式已接 `minicpm-ocr`（经 LM Studio 多模态端点）做拍照识别；OXR-1.0 仍是可替换的端侧 OCR 方案
